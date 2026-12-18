@@ -18,7 +18,7 @@ Documentar a preparação do ambiente e a execução de testes controlados de au
 
 Na primeira evidência, a saída do comando `ip a` na máquina Metasploitable 2 mostra o endereço IPv4 `192.168.56.101` associado à interface `eth0`. Esse foi o endereço utilizado nos testes documentados.
 
-![Ambiente virtualizado e identificação do IP](evidencias/01-ambiente-e-identificacao-do-ip.webp)
+
 
 ## 3. Criação das wordlists
 
@@ -31,7 +31,7 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 O parâmetro `-e` faz com que o `echo` interprete as sequências `\n` como quebras de linha. O operador `>` direciona o conteúdo para o arquivo indicado. Assim, `users.txt` contém a lista de usuários e `pass.txt` contém a lista de senhas.
 
-![Criação dos arquivos users.txt e pass.txt](evidencias/02-criacao-das-wordlists.webp)
+
 
 ## 4. Teste de autenticação FTP
 
@@ -51,7 +51,7 @@ Significado dos principais parâmetros:
 
 Na evidência do resultado, a saída da Medusa apresenta as verificações de credenciais. Em seguida, foi feita uma conexão manual com `ftp 192.168.56.101`. O servidor se identificou como `vsFTPd 2.3.4` e respondeu `230 Login successful`, confirmando o login exibido no terminal.
 
-![Resultado do teste FTP e conexão autenticada](evidencias/03-teste-ftp-e-login-bem-sucedido.webp)
+
 
 ## 5. Acesso à aplicação DVWA
 
@@ -59,7 +59,7 @@ A aplicação DVWA foi aberta no navegador pelo endereço local `http://192.168.
 
 Essa imagem documenta o acesso à aplicação e as informações anotadas durante a aula. O resultado do teste automatizado HTTP aparece mais adiante, na seção 8.
 
-![Página inicial da aplicação DVWA e anotação de credenciais](evidencias/04-acesso-a-aplicacao-dvwa.webp)
+
 
 ## 6. Teste de autenticação SMB
 
@@ -84,9 +84,6 @@ Isso indica que, no ambiente de laboratório, a ferramenta encontrou uma combina
 
 **Sequência das evidências SMB:** primeiro aparece o comando com o IP inicialmente digitado (`.102`); depois, a execução corrigida para `.101` e seu resultado.
 
-![Primeiro registro do comando SMB com o IP inicialmente digitado](evidencias/05-primeiro-comando-smb-ip-inicial-102.webp)
-
-![Comando SMB corrigido para 192.168.56.101 e resultado encontrado](evidencias/06-comando-smb-corrigido-e-resultado.webp)
 
 Após o teste, também foi utilizado o `smbclient` para consultar os compartilhamentos disponibilizados pelo servidor:
 
@@ -96,7 +93,7 @@ smbclient -L //192.168.56.101 -U msfadmin
 
 A listagem exibida inclui `print$`, `tmp`, `opt`, `IPC$`, `ADMIN$` e `msfadmin`. A saída também mostra o grupo de trabalho `WORKGROUP` e o servidor `METASPLOITABLE`.
 
-![Listagem de compartilhamentos SMB com smbclient](evidencias/07-listagem-de-compartilhamentos-smbclient.webp)
+
 
 ## 7. Preparação do teste HTTP no DVWA
 
@@ -111,7 +108,6 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M http \
 
 Na configuração apresentada, `PAGE` indica o caminho da página de login, `FORM` descreve os campos enviados no formulário e `FAIL` define o texto usado para identificar uma falha de autenticação.
 
-![Comando configurado para o teste HTTP no DVWA](evidencias/08-comando-do-teste-http-dvwa.webp)
 
 ## 8. Resultado do teste HTTP no DVWA
 
@@ -126,7 +122,6 @@ Na saída registrada, a Medusa apresenta mensagens `ACCOUNT FOUND` para quatro u
 
 O mesmo registro de terminal também mostra, ao final, a mensagem `-m: command not found`. Por isso, a documentação mantém os resultados `ACCOUNT FOUND` que aparecem na captura e registra também essa mensagem, sem omitir parte da evidência.
 
-![Resultado do teste HTTP no DVWA](evidencias/09-resultado-do-teste-http-dvwa.webp)
 
 ## 9. Resultados observados
 
@@ -158,6 +153,6 @@ A atividade permitiu praticar a identificação de endereços IP em máquinas vi
 
 Além da execução dos comandos, o exercício reforça a importância de documentar evidências, interpretar as respostas dos serviços e compreender como políticas de senhas, controle de acesso e monitoramento ajudam a reduzir riscos.
 
-## 12. Organização das evidências
 
-A pasta [`evidencias/`](evidencias/) está numerada conforme a sequência dos acontecimentos registrados: identificação do ambiente, criação das listas, teste FTP, acesso ao DVWA, teste SMB (incluindo a correção do IP), consulta aos compartilhamentos e teste HTTP.
+
+
