@@ -20,7 +20,7 @@ Documentar a preparação do laboratório e os testes controlados de autenticaç
 
 A pasta `evidencias/` contém os sete prints selecionados, numerados na sequência solicitada. Os registros antigos com o endereço incorreto `192.168.56.102` foram substituídos pelas capturas corrigidas; eles não fazem parte desta versão.
 
-### 01 — Ambiente, identificação do IP e comando inicial FTP
+
 
 A captura reúne as duas máquinas virtuais no VirtualBox. No terminal da Metasploitable 2, o comando `ip a` apresenta o endereço IPv4 `192.168.56.101` na interface `eth0`. Na janela do Kali Linux também aparece o comando de teste FTP preparado para esse endereço:
 
@@ -32,7 +32,7 @@ Esse primeiro registro identifica o alvo do laboratório e mostra o comando que 
 
 ![Evidência 01 — Ambiente, IP e comando inicial FTP](evidencias/01-ambiente-ip-e-comando-inicial-ftp.webp)
 
-### 02 — Criação das wordlists
+
 
 No Kali Linux, foram criados dois arquivos de texto: `users.txt`, com nomes de usuários, e `pass.txt`, com possíveis senhas. A captura mostra os comandos `echo -e` e o redirecionamento `>` usados para gravar o conteúdo nos arquivos.
 
@@ -45,7 +45,6 @@ O parâmetro `-e` permite que `\n` seja interpretado como quebra de linha. O ope
 
 ![Evidência 02 — Criação das wordlists](evidencias/02-criacao-das-wordlists.webp)
 
-### 03 — Teste FTP e confirmação de login
 
 A captura mostra o resultado das tentativas realizadas pela Medusa contra o serviço FTP do host `192.168.56.101`. Em seguida, foi iniciada uma conexão manual com `ftp 192.168.56.101`. O servidor se identifica como `vsFTPd 2.3.4` e retorna `230 Login successful`, confirmando o login exibido no terminal.
 
@@ -59,13 +58,13 @@ O comando de teste mostrado anteriormente utiliza estes parâmetros:
 
 ![Evidência 03 — Resultado do teste FTP e login manual](evidencias/03-resultado-teste-ftp-e-login-manual.webp)
 
-### 04 — Acesso à aplicação DVWA
+
 
 A captura mostra a página inicial do Damn Vulnerable Web Application (DVWA), acessada pelo navegador no endereço local `http://192.168.56.101/dvwa/index.php`. Também aparece uma anotação com as credenciais de laboratório utilizadas durante a atividade. A imagem documenta o acesso à aplicação antes do teste automatizado HTTP.
 
 ![Evidência 04 — Acesso à aplicação DVWA](evidencias/04-acesso-a-aplicacao-dvwa.webp)
 
-### 05 — Comando preparado para o teste HTTP no DVWA
+
 
 A captura mostra o comando da Medusa configurado para testar o formulário de login do DVWA no host `192.168.56.101`:
 
@@ -80,7 +79,7 @@ Na configuração exibida, `-M http` seleciona o módulo HTTP; `PAGE` indica o c
 
 ![Evidência 05 — Comando do teste HTTP no DVWA](evidencias/05-comando-teste-http-dvwa.webp)
 
-### 06 — Teste SMB com o endereço corrigido
+
 
 Esta é a captura corrigida do teste SMB. O comando e a saída apontam para o endereço `192.168.56.101`, consistente com o IP identificado na primeira evidência. Os registros mostram o uso do módulo `smbnt` da Medusa e a identificação de uma combinação aceita pelo serviço:
 
@@ -92,7 +91,7 @@ A saída apresenta `ACCOUNT FOUND` para o usuário `msfadmin`, com a senha `msfa
 
 ![Evidência 06 — Resultado corrigido do teste SMB](evidencias/06-resultado-teste-smb-corrigido.webp)
 
-### 07 — Resultado do teste HTTP no DVWA
+
 
 A saída da Medusa apresenta mensagens `ACCOUNT FOUND` para quatro usuários, todos associados à senha `123456`:
 
